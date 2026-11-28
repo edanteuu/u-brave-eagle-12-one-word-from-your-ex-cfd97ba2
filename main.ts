@@ -17,6 +17,12 @@ import { join } from "node:path";
 
 const WORD = "Rehearsal";
 
+// The gate accepts 1–24 characters of non-whitespace UTF-8 text, so
+// assert the shape up front: a single word, nothing else.
+if (!/^\S{1,24}$/.test(WORD)) {
+  throw new Error("entry must be exactly one word of 1-24 characters");
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), WORD, "utf8");
